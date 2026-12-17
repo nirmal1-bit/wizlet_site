@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<!-- The Wizlet mark alone, transparent (direction C, "Fact card"). -->
+<rect x="16" y="20" width="62" height="82" rx="10" fill="#FFFFFF" stroke="#161616" stroke-width="5" transform="rotate(-12 47 61)"/>
+<rect x="43" y="25" width="62" height="82" rx="10" fill="#161616"/>
+<rect x="38" y="20" width="62" height="82" rx="10" fill="#FFE14D" stroke="#161616" stroke-width="5"/>
+<polyline points="51,46 60,80 69,60 78,80 87,46" fill="none" stroke="#161616" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

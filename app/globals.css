@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Wizlet's "Highlighter" palette (the app's AppPalette): ink and paper do
+   the work; marker yellow only marks what matters, always as a fill with
+   ink on it, never as text colour. */
+@theme {
+  --color-ink: #161616;
+  --color-pencil: #5e5e5a;
+  --color-line: #e4e4e0;
+  --color-card: #f4f4f2;
+  --color-card-high: #ececE8;
+  --color-paper: #fafaf8;
+  --color-marker: #ffe14d;
+  --color-marker-soft: #fff4b8;
+  --color-sky: #dcebff;
+  --color-sky-deep: #123a6b;
+  --color-leaf: #1e7a46;
+  --color-night: #121212;
+  --color-chalk: #f2f2ee;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "IBM Plex Mono", SFMono-Regular, Menlo, monospace;
+
+  /* The app's hard "sticker" shadow under cards. */
+  --shadow-sticker: 6px 6px 0 var(--color-ink);
+  --shadow-sticker-sm: 4px 4px 0 var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Sections reached from the header links clear the sticky header. */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Legal pages: readable long-form text. */
+.prose-legal {
+  max-width: 46rem;
+  line-height: 1.7;
+}
+.prose-legal h2 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 2.5rem 0 0.75rem;
+}
+.prose-legal h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-legal p,
+.prose-legal ul,
+.prose-legal ol {
+  margin: 0 0 1rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-legal ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-legal li {
+  margin: 0.375rem 0;
+}
+.prose-legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+.prose-legal a:hover {
+  background: var(--color-marker);
+}
+.prose-legal strong {
+  font-weight: 700;
+}
+.prose-legal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+}
+.prose-legal th,
+.prose-legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 2px solid var(--color-line);
+}
+.prose-legal th {
+  font-weight: 700;
 }

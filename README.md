@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wizlet website
 
-## Getting Started
+Marketing site and legal pages for the Wizlet app: Next.js 16 (App Router),
+Tailwind CSS 4, every page prerendered as static HTML.
 
-First, run the development server:
+| Page | Path |
+|---|---|
+| Home (landing, FAQ) | `/` |
+| Privacy Policy | `/privacy-policy` |
+| Terms & Conditions | `/terms-and-conditions` |
+| Delete your account (required by Google Play) | `/delete-account` |
+| Support | `/support` |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The app links to `/privacy-policy` and `/terms-and-conditions` under
+`AppConfig.websiteUrl` (`wizlet/lib/core/config/app_config.dart`): once this
+site is live, set `websiteUrl` there to its address.
+
+## Before going live
+
+1. **Fill in the placeholders** in `lib/site.ts`: `operator` (your name or
+   company), `contactEmail`, `governingLaw`. Until then they show in the
+   legal pages in [brackets]. Also replace “[your hosting provider]” in
+   `app/privacy-policy/page.tsx`.
+2. **Have the legal pages reviewed.** They describe what the app and backend
+   actually collect (checked against the code), but they're a starting point,
+   not legal advice. Update them whenever data handling changes, and bump
+   `legalUpdated` in `lib/site.ts`.
+3. **Set `NEXT_PUBLIC_SITE_URL`** to the real domain for the production build
+   (see `.env.example`).
+
+## SEO
+
+- Metadata per page (title template, description, canonical URL), Open Graph
+  and Twitter cards with a generated share image (`app/opengraph-image.tsx`).
+- `sitemap.xml`, `robots.txt` and a web manifest, generated from `lib/site.ts`.
+- Structured data: `MobileApplication` and `FAQPage` JSON-LD on the home page.
+- Semantic HTML, one `h1` per page, skip link, `lang` on non-English words.
+- After launch: add the site to Google Search Console and submit the sitemap.
+
+## Develop
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Brand
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Colours, type and the logo follow the app (“Highlighter” palette, Inter, the
+fact-card mark from `wizlet/tool/brand/`). The widget pictures on the home page
+are drawn in HTML (`components/widget-mockups.tsx`), not screenshots.
